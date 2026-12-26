@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EndirGet — Rahat, sürətli və keyfiyyətli video endirici</title>
+  <style>
+    :root {
+      --bg: #f3f3f3;
+      --surface: #ffffff;
+      --border: #e0e0e0;
+      --text: #1a1a1a;
+      --muted: #5f5f5f;
+      --accent: #005fb8;
+      --accent-hover: #004c94;
+      --pill-bg: #eaeaea;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg: #202020;
+      --surface: #2b2b2b;
+      --border: #3a3a3a;
+      --text: #f3f3f3;
+      --muted: #a6a6a6;
+      --accent: #0067c0;
+      --accent-hover: #1578ce;
+      --pill-bg: #363636;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+    }
+
+    .theme-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .theme-btn:hover {
+      background: var(--pill-bg);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 72px 0 48px;
+    }
+
+    .hero-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .ver-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--pill-bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 30px;
+    }
+
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 22px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+      background: var(--pill-bg);
+    }
+
+    .meta-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .platforms {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .platforms p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--pill-bg);
+      color: var(--text);
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <img src="endirget_logo.png" alt="EndirGet" />
+        <span>EndirGet</span>
+      </a>
+      <button class="theme-btn" id="themeToggle" type="button">Tünd rejim</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-logo" src="endirget_logo.png" alt="EndirGet loqosu" />
+      <div class="hero-title-row">
+        <h1>EndirGet</h1>
+        <span class="ver-pill">v2.0</span>
+      </div>
+      <p class="subtitle">
+        Rahat, sürətli və keyfiyyətli. Videoları orijinal 4K/2K keyfiyyətində endirin və ya yalnız lazım olan hissəni kəsib saxlayın.
+      </p>
+      <div class="cta-group">
+        <!-- GitHub Releases və ya öz yükləmə linkinizi bura yazın -->
+        <a class="btn-primary" href="EndirGet-Setup.exe" download>Windows üçün yüklə (Setup)</a>
+        <a class="btn-secondary" href="#ozellikler">Xüsusiyyətlər</a>
+      </div>
+      <p class="meta-note">Windows 10 / 11 (64-bit) · Quraşdırıcı daxildir</p>
+    </section>
+
+    <section class="grid" id="ozellikler">
+      <div class="card">
+        <h3>4K, 2K, 1080p və MP3</h3>
+        <p>Videonun həqiqi dəstəklədiyi ölçülər avtomatik göstərilir. Orijinal MKV, MP4, WebM və MP3 dəstəyi.</p>
+      </div>
+      <div class="card">
+        <h3>Müddətə görə kəsmə (Trim)</h3>
+        <p>Uzun videonun hamısını endirmədən yalnız başlanğıc və bitiş aralığını seçib saxlayın.</p>
+      </div>
+      <div class="card">
+        <h3>Video önizləmə kartı</h3>
+        <p>Linki yapışdıran kimi thumbnail şəkli, müddət, kanal adı, təxmini fayl ölçüsü və kodek görünür.</p>
+      </div>
+      <div class="card">
+        <h3>Açıq və Tünd rejim</h3>
+        <p>Sakit Windows 11 dizaynı və 4 hazır vurğu rəngi: Klassik Göy, Qrafit, Kərpic və Yaşıl.</p>
+      </div>
+    </section>
+
+    <section class="platforms">
+      <p>Dəstəklənən əsas platformalar</p>
+      <div class="badges">
+        <span class="badge">YouTube</span>
+        <span class="badge">Instagram</span>
+        <span class="badge">TikTok</span>
+        <span class="badge">X</span>
+        <span class="badge">Facebook</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>EndirGet — Rahat, sürətli və keyfiyyətli.</span>
+      <span>Yalnız icazə verilən ictimai videolar üçün istifadə edin.</span>
+    </footer>
+  </main>
+
+  <script>
+    const btn = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    btn.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      btn.textContent = next === "dark" ? "Açıq rejim" : "Tünd rejim";
+    });
+  </script>
+</body>
+</html>
